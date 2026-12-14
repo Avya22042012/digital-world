@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="COREBYTE is a premium computer science learning library with structured guides, interactive tools and a 100-question computer knowledge challenge.">
+  <meta name="author" content="COREBYTE">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070b14">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>COREBYTE — Computer Encyclopedia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Corebyte home"><span class="brand-mark">C</span><span>CORE<span class="brand-accent">BYTE</span><small>THE COMPUTER ENCYCLOPEDIA</small></span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#home">Home</a>
+      <a class="nav-link" href="#explore">Explore</a>
+      <a class="nav-link" href="#inside">How it works</a>
+      <a class="nav-link" href="#timeline">History</a>
+      <a class="nav-link" href="#learning-path">Learning path</a>
+      <a class="nav-link" href="#coding-lab">Coding lab</a>
+      <a class="nav-link" href="#quiz">Quiz</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <a class="top-cta" href="#explore">Start learning <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> YOUR DIGITAL KNOWLEDGE HUB</div>
+        <h1>Understand the<br><span class="gradient-text">world of computers.</span></h1>
+        <p class="hero-description">From the first calculating machines to artificial intelligence — explore the technology that shapes our world, one concept at a time.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#explore">Explore encyclopedia <span>→</span></a>
+          <a class="button button-ghost" href="#timeline">Discover computer history</a>
+          <button class="button button-ghost" id="installApp" type="button" hidden>Install COREBYTE ↧</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="heroTopicCount">19</strong><span>Knowledge guides</span></div>
+          <i></i><div><strong>300+</strong><span>Learning concepts</span></div>
+          <i></i><div><strong>100%</strong><span>Beginner friendly</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Abstract computer processor illustration">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="chip-card">
+          <div class="chip-top"><span>COREBYTE / SYSTEM 01</span><span class="live-label">● ONLINE</span></div>
+          <div class="chip-art"><div class="chip-core"><span>CORE</span><b>01</b></div><span class="circuit c1"></span><span class="circuit c2"></span><span class="circuit c3"></span><span class="circuit c4"></span></div>
+          <div class="chip-bottom"><span>COMPUTE. CONNECT. CREATE.</span><span>EST. 2026</span></div>
+        </div>
+        <div class="float-tag tag-top">⌘ <span>PROCESSING</span></div>
+        <div class="float-tag tag-bottom">◈ <span>INFORMATION</span></div>
+      </div>
+    </section>
+
+    <section class="section-wrap command-center" id="command-center">
+      <div class="section-heading"><div><div class="eyebrow">YOUR PERSONAL LEARNING HQ</div><h2>Command <span class="gradient-text">center.</span></h2><p>Your private learning cockpit. Progress, saved guides, notes and study goals stay on this device.</p></div><div class="result-count" id="todayDate">YOUR WORKSPACE</div></div>
+      <div class="dashboard-grid">
+        <article class="dash-card dash-main"><div class="dash-card-top"><span class="dash-label">LEARNING LEVEL</span><span class="dash-live">● PERSONAL WORKSPACE</span></div><div class="dash-level"><strong id="dashLevel">01</strong><div><b id="dashLevelName">Curious Beginner</b><small id="dashLevelHint">Every expert starts with one concept.</small></div></div><div class="dash-track"><span id="dashLevelBar"></span></div><div class="dash-foot"><span id="dashCompleted">0 guides completed</span><span id="dashRemaining">19 to explore</span></div></article>
+        <article class="dash-card dash-stat"><span class="dash-label">CURRENT STREAK</span><div class="dash-stat-value"><strong id="streakValue">0</strong><span>days</span></div><p>Keep showing up. Small steps build expertise.</p><div class="streak-dots" id="streakDots"></div></article>
+        <article class="dash-card dash-stat"><span class="dash-label">SAVED GUIDES</span><div class="dash-stat-value"><strong id="savedCount">0</strong><span>saved</span></div><p>Build your own quick-access reading list.</p><button class="dash-action" id="showSaved">Open saved guides ↗</button></article>
+        <article class="dash-card dash-goal"><div><span class="dash-label">DAILY STUDY GOAL</span><h3>One day at a time.</h3><p id="goalMessage">Choose a realistic daily target.</p></div><div class="goal-controls"><label for="dailyGoal">Guides per day</label><select id="dailyGoal"><option value="1">1 guide</option><option value="2">2 guides</option><option value="3">3 guides</option><option value="5">5 guides</option></select></div><div class="goal-progress"><span id="goalProgressBar"></span></div><small id="goalProgressText">0 / 1 completed today</small></article>
+      </div>
+      <div class="workspace-tools"><article class="workspace-card"><div class="workspace-heading"><div><span class="dash-label">YOUR PRIVATE NOTEBOOK</span><h3>Learning notes</h3></div><span class="workspace-icon">✎</span></div><p>Capture definitions, ideas and reminders while you study.</p><select id="noteTopic" aria-label="Choose topic for note"><option value="">Choose a topic...</option></select><textarea id="learningNote" rows="4" placeholder="Write your notes here. They are saved automatically on this device..."></textarea><div class="note-footer"><span id="noteStatus">Notes are stored locally.</span><button class="dash-action" id="downloadNotes">Export notes ↓</button></div></article>
+      <article class="workspace-card"><div class="workspace-heading"><div><span class="dash-label">DATA & PRIVACY</span><h3>Your learning data</h3></div><span class="workspace-icon">◈</span></div><p>Keep a backup of your completed guides, bookmarks, notes and quiz results. Restore it whenever you need.</p><div class="backup-actions"><button class="button button-primary" id="exportBackup">Export backup ↓</button><button class="button button-ghost" id="importBackupBtn">Restore backup ↑</button><input type="file" id="importBackupFile" accept="application/json" hidden></div><small>Everything stays in this browser unless you export a backup file.</small></article></div>
+    </section>
+
+    <section class="search-section section-wrap">
+      <div class="search-box"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Search CPUs, operating systems, networking, AI..." autocomplete="off"><kbd>ENTER</kbd></div>
+      <p class="search-hint">Try searching for <button class="suggestion" data-search="CPU">CPU</button>, <button class="suggestion" data-search="Internet">Internet</button> or <button class="suggestion" data-search="RAM">RAM</button></p>
+    </section>
+
+    <section class="section-wrap explore-section" id="explore">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE KNOWLEDGE LIBRARY</div><h2>Explore the <span class="gradient-text">essentials.</span></h2><p>Explore detailed guides, practical concepts and specialist computer-science subjects. New subjects can be added as the library grows.</p></div>
+        <div class="result-count" id="resultCount">EXPANDING KNOWLEDGE LIBRARY</div>
+      </div>
+      <div class="category-filters" id="categoryFilters">
+        <button class="filter-chip selected" data-filter="All">All topics</button>
+        <button class="filter-chip" data-filter="Fundamentals">Fundamentals</button>
+        <button class="filter-chip" data-filter="Hardware">Hardware</button>
+        <button class="filter-chip" data-filter="Software">Software</button>
+        <button class="filter-chip" data-filter="Connectivity">Connectivity</button>
+        <button class="filter-chip" data-filter="Technology">Technology</button>
+      </div>
+      <div class="learning-progress" aria-label="Your learning progress">
+        <div class="progress-copy"><span class="progress-kicker">YOUR LEARNING ACTIVITY</span><strong>Keep your momentum</strong><small id="learningProgressLabel">0 of 19 guides completed</small></div>
+        <div class="progress-rail"><span id="learningProgressBar"></span></div>
+        <div class="progress-percent" id="learningProgressPercent">0%</div>
+      </div>
+      <div class="topic-grid" id="topicGrid"></div>
+      <div class="empty-state" id="emptyState" hidden><div>⌕</div><h3>No matching topics</h3><p>Try a different keyword or select another category.</p><button class="button button-ghost" id="clearSearch">Clear search</button></div>
+    </section>
+
+    <section class="feature-band section-wrap">
+      <div class="feature-icon">⌁</div><div><div class="eyebrow">A SIMPLE WAY TO LEARN</div><h2>Big ideas. <span class="gradient-text">Clear explanations.</span></h2><p>Learn what each component does, how systems work together, and why these ideas matter in everyday life.</p></div>
+      <a class="text-link" href="#quiz">Test your knowledge <span>→</span></a>
+    </section>
+
+
+    <section class="section-wrap inside-section" id="inside">
+      <div class="section-heading">
+        <div><div class="eyebrow">INTERACTIVE SYSTEM TOUR</div><h2>What's <span class="gradient-text">inside a computer?</span></h2><p>Select a component to discover how it contributes to the system.</p></div>
+        <div class="result-count">CLICK A COMPONENT</div>
+      </div>
+      <div class="architecture-panel">
+        <div class="architecture-visual">
+          <div class="architecture-label">SIMPLIFIED COMPUTER ARCHITECTURE</div>
+          <div class="arch-flow">
+            <button class="arch-node node-input active" data-part="input"><span>⌨</span><b>INPUT</b><small>Keyboard · Mouse</small></button>
+            <span class="flow-arrow">→</span>
+            <button class="arch-node node-cpu" data-part="cpu"><span>◈</span><b>CPU</b><small>Control & processing</small></button>
+            <span class="flow-arrow">↔</span>
+            <button class="arch-node node-memory" data-part="memory"><span>▥</span><b>MEMORY</b><small>RAM · Cache</small></button>
+            <span class="flow-arrow">↔</span>
+            <button class="arch-node node-storage" data-part="storage"><span>▱</span><b>STORAGE</b><small>SSD · HDD</small></button>
+            <span class="flow-arrow">→</span>
+            <button class="arch-node node-output" data-part="output"><span>▣</span><b>OUTPUT</b><small>Screen · Speakers</small></button>
+          </div>
+          <div class="arch-data-line"><span></span><small>DATA MOVES THROUGH CONNECTED COMPONENTS</small><span></span></div>
+        </div>
+        <aside class="architecture-info" aria-live="polite">
+          <div class="info-icon" id="archInfoIcon">⌨</div>
+          <div class="eyebrow" id="archInfoEyebrow">01 / INPUT</div>
+          <h3 id="archInfoTitle">Input devices</h3>
+          <p id="archInfoText">Input devices let people and other systems send data or commands to a computer. The computer converts those signals into data it can process.</p>
+          <div class="info-example"><b>EXAMPLES</b><span id="archInfoExamples">Keyboard, mouse, microphone and scanner</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-wrap learning-section" id="learning-path">
+      <div class="section-heading">
+        <div><div class="eyebrow">YOUR LEARNING ROADMAP</div><h2>Build knowledge, <span class="gradient-text">step by step.</span></h2><p>Follow this suggested path from beginner concepts to modern computing.</p></div>
+      </div>
+      <div class="learning-grid">
+        <article class="learning-card"><div class="learning-number">01</div><div class="learning-level">BEGINNER · START HERE</div><h3>Computer foundations</h3><p>Understand data, input and output, computer types, hardware and software.</p><div class="learning-tags"><span>Fundamentals</span><span>Hardware</span><span>Software</span></div><button class="learning-link" data-open-topic="fundamentals">Start this path <span>→</span></button></article>
+        <article class="learning-card"><div class="learning-number">02</div><div class="learning-level">INTERMEDIATE · GO DEEPER</div><h3>Systems & connections</h3><p>Explore processors, memory, storage, operating systems, networks and the web.</p><div class="learning-tags"><span>CPU & RAM</span><span>Operating systems</span><span>Internet</span></div><button class="learning-link" data-open-topic="cpu">Continue learning <span>→</span></button></article>
+        <article class="learning-card"><div class="learning-number">03</div><div class="learning-level">ADVANCED · CREATE & PROTECT</div><h3>Build the future</h3><p>Learn programming, cybersecurity, artificial intelligence and emerging technologies.</p><div class="learning-tags"><span>Coding</span><span>Security</span><span>AI</span></div><button class="learning-link" data-open-topic="programming">Explore advanced topics <span>→</span></button></article>
+      </div>
+    </section>
+
+    <section class="section-wrap binary-section">
+      <div class="binary-copy"><div class="eyebrow">TRY A DIGITAL CONCEPT</div><h2>Think in <span class="gradient-text">binary.</span></h2><p>Computers represent data using 0s and 1s. Enter a whole number to see its binary representation.</p></div>
+      <div class="binary-tool">
+        <label for="decimalInput">DECIMAL NUMBER (0–255)</label>
+        <div class="binary-controls"><input id="decimalInput" type="number" min="0" max="255" value="42"><button class="button button-primary" id="convertBinary">Convert →</button></div>
+        <div class="binary-output"><span>BINARY OUTPUT</span><strong id="binaryResult">00101010</strong></div>
+        <div class="binary-bits" id="binaryBits" aria-label="Binary digits"><i>0</i><i>0</i><i>1</i><i>0</i><i>1</i><i>0</i><i>1</i><i>0</i></div>
+        <p class="binary-note" id="binaryNote">42 in decimal is 00101010 in 8-bit binary.</p>
+      </div>
+    </section>
+
+    <section class="section-wrap timeline-section" id="timeline">
+      <div class="section-heading"><div><div class="eyebrow">FROM THEN TO NOW</div><h2>A brief history of <span class="gradient-text">computing.</span></h2><p>Milestones that changed how people calculate, communicate and create.</p></div></div>
+      <div class="timeline">
+        <article class="timeline-item"><span class="timeline-year">1801</span><div><h3>Punched-card ideas</h3><p>Joseph Marie Jacquard's loom used punched cards to control patterns, inspiring later ideas about programmable machines.</p></div></article>
+        <article class="timeline-item"><span class="timeline-year">1830s</span><div><h3>Analytical Engine concept</h3><p>Charles Babbage designed a general-purpose mechanical computing machine. Ada Lovelace described an algorithm for it.</p></div></article>
+        <article class="timeline-item"><span class="timeline-year">1940s</span><div><h3>Electronic computers</h3><p>Large electronic computers used vacuum tubes and helped establish modern digital computing.</p></div></article>
+        <article class="timeline-item"><span class="timeline-year">1970s</span><div><h3>Microprocessors</h3><p>The CPU on a single chip helped make smaller, more affordable computers possible.</p></div></article>
+        <article class="timeline-item"><span class="timeline-year">1980s–90s</span><div><h3>Personal computers & the web</h3><p>Computers entered homes and offices while the World Wide Web made sharing information easier.</p></div></article>
+        <article class="timeline-item"><span class="timeline-year">Today</span><div><h3>Cloud, mobile & AI</h3><p>Connected devices, cloud services and machine learning continue to transform everyday life and work.</p></div></article>
+      </div>
+    </section>
+
+    <section class="section-wrap study-studio" id="study-studio">
+      <div class="section-heading"><div><div class="eyebrow">ADVANCED PRACTICE LAB</div><h2>Study <span class="gradient-text">studio.</span></h2><p>Turn what you read into active recall. Practise with generated flashcards and track your quiz performance.</p></div><div class="result-count">ACTIVE LEARNING TOOLS</div></div>
+      <div class="studio-grid">
+        <article class="studio-card flashcard-tool">
+          <div class="studio-card-head"><div><span class="dash-label">SMART FLASHCARDS</span><h3>Recall. Flip. Repeat.</h3></div><span class="workspace-icon">▤</span></div>
+          <div class="flashcard-settings"><label for="flashTopic">Choose a knowledge guide</label><select id="flashTopic"></select></div>
+          <button class="flashcard" id="flashcard" type="button" aria-label="Flip flashcard"><span class="flashcard-side" id="flashSide">QUESTION</span><strong id="flashText">Choose a guide to generate flashcards.</strong><small id="flashHint">Click to reveal the answer</small></button>
+          <div class="flashcard-controls"><button class="button button-ghost" id="flashPrev" type="button">← Previous</button><span id="flashCounter">0 / 0</span><button class="button button-primary" id="flashNext" type="button">Next →</button></div>
+          <div class="flashcard-extra"><button class="dash-action" id="flashShuffle" type="button">⇄ Shuffle cards</button><button class="dash-action" id="flashKnow" type="button">✓ I knew this</button></div>
+          <small class="flashcard-score" id="flashScore">Build long-term memory with active recall.</small>
+        </article>
+        <article class="studio-card analytics-tool">
+          <div class="studio-card-head"><div><span class="dash-label">PERFORMANCE INTELLIGENCE</span><h3>Your quiz analytics</h3></div><span class="workspace-icon">⌁</span></div>
+          <div class="analytics-summary"><div><strong id="quizAttempts">0</strong><span>ATTEMPTS</span></div><div><strong id="quizAverage">—</strong><span>AVERAGE SCORE</span></div><div><strong id="quizBest">—</strong><span>PERSONAL BEST</span></div></div>
+          <div class="analytics-heading"><b>Recent attempts</b><span>Last 5 sessions</span></div>
+          <div class="quiz-history-list" id="quizHistoryList"><p class="analytics-empty">Complete a quiz to start building your performance history.</p></div>
+          <button class="dash-action" id="exportQuizHistory" type="button">Export quiz history ↓</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-wrap coding-lab-section" id="coding-lab">
+      <div class="section-heading"><div><div class="eyebrow">BUILD SOMETHING REAL</div><h2>Developer <span class="gradient-text">playground.</span></h2><p>Write HTML, CSS and JavaScript in one file, run it safely in an isolated preview, inspect console messages and save your work on this device.</p></div><div class="result-count">LIVE WEB LAB</div></div>
+      <div class="coding-lab-shell">
+        <div class="coding-toolbar"><div class="coding-file"><span class="file-dot"></span><span>index.html</span><small>HTML · CSS · JS</small></div><div class="coding-actions"><button class="button button-ghost" id="loadStarter">Starter</button><button class="button button-ghost" id="saveCode">Save project</button><button class="button button-ghost" id="downloadCode">Download .html</button><button class="button button-primary" id="runCode">▶ Run code</button></div></div>
+        <div class="coding-workspace"><div class="editor-pane"><div class="editor-heading"><span>EDITOR</span><span id="codeSaveStatus">Ready · Ctrl + Enter to run</span></div><textarea id="codeEditor" spellcheck="false" aria-label="HTML code editor" autocapitalize="off" autocomplete="off"><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My COREBYTE Project</title>
+  <style>
+    body { font-family: system-ui; background: #0b1220; color: white; display: grid; place-items: center; min-height: 90vh; }
+    .card { padding: 32px; border: 1px solid #29445f; border-radius: 18px; background: #132238; text-align: center; }
+    button { padding: 12px 18px; border: 0; border-radius: 9px; background: #63e6d1; cursor: pointer; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Hello, developer! 🚀</h1>
+    <p>You just ran your first COREBYTE playground project.</p>
+    <button id="demo">Click me</button>
+    <p id="output"></p>
+  </main>
+  <script>
+    document.querySelector('#demo').addEventListener('click', () => {
+      document.querySelector('#output').textContent = 'JavaScript is working!';
+    });
+  </script>
+</body>
+</html></textarea><div class="editor-foot"><span>TIP: Use HTML for structure, CSS for design and JavaScript for behaviour.</span><span id="codeCharCount">0 characters</span></div></div>
+          <div class="preview-pane"><div class="preview-heading"><span>LIVE PREVIEW</span><span class="preview-live"><i></i> ISOLATED SANDBOX</span></div><iframe id="codePreview" title="Your code preview" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe><div class="console-heading"><span>CONSOLE OUTPUT</span><button id="clearConsole" type="button">Clear</button></div><div class="code-console" id="codeConsole" aria-live="polite"><div class="console-line muted">Ready. Run your project to see output here.</div></div></div>
+        </div>
+        <div class="coding-footer"><span><b>Privacy:</b> Your code stays in this browser. The preview runs in a sandboxed frame.</span><span id="runStatus">Not running</span></div>
+      </div>
+      <div class="coding-presets"><span>QUICK START:</span><button data-code-preset="counter">Interactive counter</button><button data-code-preset="gradient">CSS gradient card</button><button data-code-preset="todo">Mini to-do list</button></div>
+    </section>
+
+    <section class="quiz-section section-wrap" id="quiz">
+      <div class="quiz-copy"><div class="eyebrow">100-QUESTION CHALLENGE</div><h2>Test your<br><span class="gradient-text">computer knowledge.</span></h2><p>Choose your challenge. Questions are shuffled from a growing bank covering hardware, software, coding, networks, AI, security and more.</p><div class="quiz-meta"><span>✦ 100 questions in bank</span><span>◷ Instant explanations</span></div><div class="quiz-picker"><label for="quizCount">QUESTIONS PER ATTEMPT</label><select id="quizCount"><option value="10">10 questions · Quick test</option><option value="20">20 questions · Practice</option><option value="50">50 questions · Deep test</option><option value="100" selected>100 questions · Full challenge</option></select><button class="button button-primary" id="startQuiz" type="button">Start new challenge →</button></div></div>
+      <div class="quiz-card" id="quizCard"><div class="quiz-progress"><span id="quizProgressLabel">QUESTION 1 OF 100</span><div class="progress-track"><span id="quizProgress"></span></div></div><h3 id="quizQuestion">Loading question...</h3><div class="quiz-options" id="quizOptions"></div><div class="quiz-footer"><span id="quizFeedback">Choose one answer to continue.</span><button class="button button-primary" id="nextQuestion" disabled>Next question →</button></div></div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">C</span><span>CORE<span class="brand-accent">BYTE</span><small>THE COMPUTER ENCYCLOPEDIA</small></span></a><p>A structured learning space for curious minds and future creators.</p><span class="copyright">© 2026 COREBYTE · EDUCATION FOR EVERYONE</span></footer>
+
+  <div class="modal-backdrop" id="topicModal" hidden>
+    <article class="topic-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close topic">×</button>
+      <div class="modal-kicker" id="modalCategory">TOPIC</div><h2 id="modalTitle"></h2><p class="modal-intro" id="modalIntro"></p>
+      <div class="modal-content" id="modalContent"></div>
+      <div class="modal-bottom"><span>COREBYTE LEARNING LIBRARY</span><div class="modal-actions"><button class="button button-ghost" id="bookmarkTopic">☆ Save guide</button><button class="button button-ghost" id="markTopicComplete">Mark as complete</button><button class="button button-ghost" id="readLesson">▶ Listen</button><button class="button button-ghost" id="focusLesson">Focus mode</button><button class="button button-primary" id="modalDone">Close lesson</button></div></div>
+    </article>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
